@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import { testConnection } from "./config/database.js";
 import cors from "cors";
 import { User, Hostel, Activity, Booking } from "./models/index.js";
+import authRoutes from "./routes/authroutes.js";
 
 dotenv.config();
 
@@ -17,6 +18,7 @@ app.use(
 );
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 app.get("/test", (req, res) => {
   res.json({
@@ -24,6 +26,7 @@ app.get("/test", (req, res) => {
     message: "✅ API PhysicLearn - Bcrypt dans Controller",
   });
 });
+app.use("/api/auth", authRoutes);
 
 const PORT = process.env.PORT || 5000;
 

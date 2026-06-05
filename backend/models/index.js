@@ -3,7 +3,6 @@ import Hostel from "./Hostel.js";
 import Activity from "./Activity.js";
 import Booking from "./Booking.js";
 
-// Relations
 User.hasOne(Hostel, { foreignKey: "ownerId", as: "hostel" });
 Hostel.belongsTo(User, { foreignKey: "ownerId", as: "owner" });
 

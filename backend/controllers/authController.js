@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
 import { User, Hostel } from "../models/index.js";
+import bcrypt from "bcryptjs";
 
 const generateToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: "30d" });
@@ -27,7 +28,7 @@ export const register = async (req, res) => {
     const user = await User.create({
       fullName,
       email,
-      password,
+      password: hashedPassword,
       role: role || "traveler",
     });
 
@@ -62,9 +63,10 @@ export const login = async (req, res) => {
     const { email, password } = req.body;
 
     const user = await User.findOne({ where: { email } });
-    if (!user || !(await user.validatePassword(password))) {
+    if (!user) {
       return res.status(401).json({ error: "Invalid credentials" });
     }
+
     const isMatch = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {
