@@ -29,7 +29,12 @@ const Booking = sequelize.define("Booking", {
     defaultValue: 1,
   },
   guestHostelId: {
-    type: DataTypes.UUID,
+    type: DataTypes.INTEGER,
+    allowNull: false,
+  },
+  userId: {
+    type: DataTypes.INTEGER,
+    allowNull: true,
   },
   status: {
     type: DataTypes.ENUM("pending", "confirmed", "cancelled"),
