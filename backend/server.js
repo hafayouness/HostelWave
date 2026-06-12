@@ -6,6 +6,7 @@ import { User, Hostel, Activity, Booking } from "./models/index.js";
 import authRoutes from "./routes/authroutes.js";
 import activityRoutes from "./routes/activityRoute.js";
 import bookingRoute from "./routes/bookingRoute.js";
+import hostelRoutes from "./routes/hostelRoute.js";
 
 dotenv.config();
 
@@ -31,6 +32,7 @@ app.get("/test", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/activities", activityRoutes);
 app.use("/api/bookings", bookingRoute);
+app.use("/api/hostels", hostelRoutes);
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, async () => {
