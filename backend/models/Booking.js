@@ -29,11 +29,11 @@ const Booking = sequelize.define("Booking", {
     defaultValue: 1,
   },
   guestHostelId: {
-    type: DataTypes.INTEGER,
+    type: DataTypes.UUID,
     allowNull: false,
   },
   userId: {
-    type: DataTypes.INTEGER,
+    type: DataTypes.UUID,
     allowNull: true,
   },
   status: {

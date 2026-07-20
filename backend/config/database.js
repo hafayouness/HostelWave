@@ -17,7 +17,7 @@ const sequelize = new Sequelize(
 const testConnection = async () => {
   try {
     await sequelize.authenticate();
-    await sequelize.sync({ alter: true });
+    await sequelize.sync({ force: true });
     console.log("✅ Connexion et tables synchronisées !");
   } catch (error) {
     console.error("❌ Erreur DB :", error.message);
